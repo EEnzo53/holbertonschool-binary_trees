@@ -1,6 +1,28 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include "binary_trees.h"
+
+/**
+ * height_nodes - Measures the height of a tree, counted in nodes.
+ * @tree: Pointer to the root node of the tree.
+ *
+ * Return: 0 if tree is NULL, 1 for a leaf, etc.
+ */
+static int height_nodes(const binary_tree_t *tree)
+{
+	int left_h, right_h;
+
+	if (tree == NULL)
+		return (0);
+
+	left_h = height_nodes(tree->left);
+	right_h = height_nodes(tree->right);
+
+	if (left_h > right_h)
+		return (left_h + 1);
+	return (right_h + 1);
+}
+
 /**
  * binary_tree_balance - Measures the balance factor of a binary tree.
  * @tree: Pointer to the root node of the tree to measure.
@@ -9,17 +31,8 @@
  */
 int binary_tree_balance(const binary_tree_t *tree)
 {
-	int left_h = 0;
-	int right_h = 0;
-
 	if (tree == NULL)
 		return (0);
 
-	if (tree->left != NULL)
-		left_h = 1 + (int)binary_tree_height(tree->left);
-
-	if (tree->right != NULL)
-		right_h = 1 + (int)binary_tree_height(tree->right);
-
-	return (left_h - right_h);
+	return (height_nodes(tree->left) - height_nodes(tree->right));
 }
